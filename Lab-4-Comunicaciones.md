@@ -66,7 +66,7 @@ Para el desarrollo de esta practica, el proceso se dividió en diversas partes, 
 
 ***********
 # A: 
-Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
+> > Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
 * Implementación del Circuito del sensor de Humedad.
 ![image](https://user-images.githubusercontent.com/111610135/201227007-ce570145-66f3-4b45-9b96-5f36f965638a.png)
 

@@ -37,6 +37,8 @@ Las típicas pegatinas RFID que van en muchos productos no tienen ninguna bater�
 **************
 # DESARROLLO DE LA PRACTICA
 ## MATERIALES:
+- Modulo RFID
+- I2c
 - Bomba de agua
 - Arduino
 - MQTT
@@ -51,17 +53,85 @@ Las típicas pegatinas RFID que van en muchos productos no tienen ninguna bater�
 - Modulo ESP8266
 - Potenciómetro
 ****************
+## PROCEDIMIENTO:
+- Se quiere diseñar un sistema que nos permita monitorear el cuidado de un cultivo, Para esto se busca poder regular el suministro de agua que se le da a la planta mediante el uso de un potenciómetro, con el cual se graduara la velocidad de salida del caudal de agua, este potenciómetro estará conectado a un protocolo RS485 el cual nos permitirá transmitir los datos del valor del potenciómetro para conocer la velocidad de caudal de la bomba mediante una LCD. Por otra parte con el uso de un sensor de humedad y temperatura vamos a monitorear estas variables del sensor en el sistema, para que al momento de que la temperatura esté muy alta se active la bomba de agua para regar la planta y cuando la humedad esté muy baja, también se active esta misma bomba de agua, se van a recopilar estos datos mediante el lector tarjeta MicroSD bus SPI el cual nos permitira ademas de tener estos datos presentes para el control, poder obtener una bitácora o informe de estos datos de temperatura y humedad mediante alguna interfaz de visualización. Adicionalmente se busca proteger el cultivo de animales o roedores que quieran afectar el cultivo, para esto se colocará un buser que pite al momento de detectar la presencia de un roedor simulara algún tipo de instrumento para repeler animales que afecten al cultivo , esto mediante el uso de algún sensor sharp que detecte la presencia de un animal u objeto.
+
 Esquema: 
-![image](https://user-images.githubusercontent.com/111610135/194728116-9388e0ac-7e77-4c01-8f4e-203ba4e520cb.png)
+![image](https://user-images.githubusercontent.com/111610135/201226073-46ddc1c5-6e60-4a49-8b6a-d267625febc9.png)
+
+Figura 2.
+
+## DESCRIPCION:
+A. Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
+* Implementación del Circuito del sensor de Humedad.
+![image](https://user-images.githubusercontent.com/111610135/201227007-ce570145-66f3-4b45-9b96-5f36f965638a.png)
+
+Figura 3.
+
+* Valores recopilados por el sensor en la LCD.
+![image](https://user-images.githubusercontent.com/111610135/201227126-26f7c05d-3dc5-41f5-ba10-5d787f006c50.png)
+
+Figura 4.
+
+*Datos del sensor en Ide Arduino
+![image](https://user-images.githubusercontent.com/111610135/201227276-aaac8339-b0f2-4386-b090-450647f8e50e.png)
+
+Figura 5. 
+
+Como podemos observar el sensor de humedad nos indica que tan húmeda se encuentra la tierra, en base a esto se activa una bomba de agua que será el riego de nuestro cultivo y en nuestro montaje es simulado con el motor. 
+
+B.Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
+ 
+*Lector de memoria MicroSD 
+![image](https://user-images.githubusercontent.com/111610135/201227473-553eae58-b07e-44cf-88a7-f15097cd00db.png)
+
 
 Figura 6.
 
-## DESCRIPCION:
+Este módulo cuenta con una interfaz SPI que son los 4 primeros pines y alimentación a 5V. 
+ 
+Este módulo cuenta con un Bus SPI que en 
+inglés se denomina Serial Peripheral Interfaz, la comunicación por SPI y el Arduino tendremos 4 conexiones en las que el Arduino tomará el rol del maestro y un dispositivo como esclavo que sería en nuestro caso el lector MicroSD 
+MOSI : Master Out Slave In es decir Maestro sale , esclavo ingresa. Esto indica el sentido de circulación de los datos que podremos observar en la Figura (6) con las flechas de color Azul. 
+MISO : Master In Slave Out es decir maestro ingresa, esclavo sale. Esto indica también el sentido de la circulación de datos como lo podemos observar el la Figura (6) con las flechas de color verde. 
 
-Para el desarrollo de la practica se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra. Se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. Esta alarma se configura mediante NodeRed por medio de bloques donde se programa que reciba una señal de entrada, en este caso el botón y reenvié el aviso al correo. 
+SCK : Reloj Serie (Serial clock) , este es el reloj serie, el cual genera los pulsos de reloj para la sincronización de los datos entre maestro y esclavo.   
+SS : Selector , este nos permite habilitar al dispositivo esclavo y es necesario aunque tengamos un solo esclavo.  
+Por cada dispositivo esclavo conectado se requiere un SS (Selector de esclavo) como lo podemos observar el la Figura (5) podemos observar que el mosi,miso y sck se pueden compartir entre los dispositivos conectados a diferencia del ss que tiene que ser independiente para cada dispositivo esclavo conectado. 
+* Pines y Funciones SPI
+![image](https://user-images.githubusercontent.com/111610135/201227933-c62b69fb-a11e-499d-a1c3-9c2abe662831.png)
+
+Figura 7.
+
+El hecho de tener dos líneas independientes para la recepción y envió de datos entre maestro y esclavo permite una alta velocidad de comunicación y además el envío y recepción en simultáneo que lleva el nombre de full-duplex (envio y recepcion simultanea) para alta velocidad.  Esta es una característica que hace más relevante a la comunicación SPI que es más rápida que la I2C y está en el orden de los Mbits por segundo, algunos dispositivos esclavos no tienen la necesidad de enviar y recibir datos, puede ser que solo necesite recibir del maestro o solo enviarle cómo podemos observar en la Figura (7). 
+
+*Bus SPI
+![image](https://user-images.githubusercontent.com/111610135/201228031-def40651-c7d8-4edf-a241-064a67f07051.png)
+
+Figura 8.
+
+Finalmente se simuló el circuito de conexión entre el Módulo MicroSD de comunicación SPI con Arduino.   
+* Simulación del Montaje SPI
+![image](https://user-images.githubusercontent.com/111610135/201228158-856df8e2-32e7-4c84-b3e6-f16a33ef200e.png)
+
+Figura 9. 
+
+C. Ahora se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra con el protocolo RS485 es capaz de transmitir estos datos a Ubidots, además se busca reconocer los limites de la variable de humedad si esta por debajo se activara la bomba de agua, como se vio en la parte A descrita anterior. También se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. 
 * Implementación del Circuito
 
+Figura 10.
 
-## PROCEDIMIENTO:
-- 
-- Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta.
+Como se puede observar en la Fig [10] se implemento el sensor de humedad para el intercambio de datos al Ubidots en el cual se logra reflejar el comportamiento del sensor de humedad, como el del Sharp identificando una distancia, para el sensor de temperatura se dejo un potenciómetro ya que en el momento no nos había llegado.
+
+*Variables de Ubidots = Comportamiento de los sensores.
+![image](https://user-images.githubusercontent.com/111610135/197270525-f76be5cb-9eb4-4ad1-8def-c498c99ffc37.png)
+Figura 11.
+
+El comportamiento reflejado es del sensor Sharp el cual se interactuó variando la distancia, de allí se programo en Ubidots que cada vez que la distancia fuera mayor a 2000 enviara una notificación al correo, informando que habría posibilidades de que haya presencia de un animal frente al fruto del cultivo. 
+
+
+Por ultimo, se deja el código usado en el panel de Code el cual se logró transferir y controlar el envió de datos de informacion. 
+
+
+
+D. Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 

@@ -6,17 +6,12 @@ Grupo
 Edgar Delgadillo, Laura Pineda, Juan Vargas, Sebastián Pérez.
 
 ******************************************************************************************
-Resumen: Para este informe, Se desea diseñar un sistema que sea posible la compra y venta de productos agrícolas, donde se utiliza el modulo rfid, reconozca una tarjeta para la obtención de alguno de los productos a interesar, esto se logra por la tarjeta que mantiene un chip y se hace interferencia por medio de radiofrecuencia. 
-
-
-
-
-
+Resumen: Para este informe, Se desea diseñar un sistema que posibilite monitorear el cuidado de un cultivo, donde se busca regular el suministro de agua que se le da a un cultivo por medio de un potenciómetro conectado al protocolo RS485 donde se transmite los datos del valor de voltaje que varia el potenciómetro, todo esto para lograr controlar la apertura y cierre del caudal del agua, la transmisión de datos se visualizara en la LCD. Por otro lado se hace uso de un sensor de humedad y temperatura para el reconocimiento de los valores que se presenten en tiempo real, en ese instante si la temperatura se encuentra por encima del rango especificado, o si es el caso la humedad se encuentre por debajo de los limites propuestos sé active la bomba de agua para regar el cultivo. Teniendo los datos recopilados por medio del lector tarjeta MicroSD bus SPI con esto se logra tener una bitácora o informe de dichos datos de temperatura y humedad por medio de alguna interfaz de visualización, además también nos ayudará para el control del cultivo.
+Por ultimo se busca implementar una base de datos el cual se muestre la cantidad de personas autorizadas que ingresan y salgan del cultivo, para ello se hace uso del Modulo RFID el cual permite reconocer las veces que entren por medio de una tarjeta que mantiene un chip y se hace interferencia por medio de radiofrecuencia, todo esto para la apertura de la puerta de ingreso. Además cuando entren personas no autorizadas dará un alerta o aviso por medio de la plataforma Ubidots al correo electrónico.
+Finalmente se busca realizar un sistema de control de riego y monitorización de cultivos inteligente a través de transmisión serial y protocolo de comunicación RS485, comunicacion Http, correo electronico y modulo RFID a través de una aplicación inteligente para facilitar tareas, ahorrar tiempo y costos dentro de la agricultura.
 
 *********************************************************************************************
-Objetivo General: Realizar un sistema de e-commerce para el manejo de compras en línea en un almacén de cadena.
-***********************************
-
+*********************************************************************************************
 INTRODUCCION:
 > > 
 

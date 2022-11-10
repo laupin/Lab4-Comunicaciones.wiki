@@ -62,7 +62,10 @@ Esquema:
 Figura 2.
 
 ## DESCRIPCION:
-A. Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
+Para el desarrollo de esta practica, el proceso se dividió en diversas partes, para hacer uso de los diferentes protocolos, a continuación se desglosan:
+
+# A: 
+Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
 * Implementación del Circuito del sensor de Humedad.
 ![image](https://user-images.githubusercontent.com/111610135/201227007-ce570145-66f3-4b45-9b96-5f36f965638a.png)
 
@@ -80,7 +83,8 @@ Figura 5.
 
 Como podemos observar el sensor de humedad nos indica que tan húmeda se encuentra la tierra, en base a esto se activa una bomba de agua que será el riego de nuestro cultivo y en nuestro montaje es simulado con el motor. 
 
-B.Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
+#B:
+Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
  
 *Lector de memoria MicroSD 
 ![image](https://user-images.githubusercontent.com/111610135/201227473-553eae58-b07e-44cf-88a7-f15097cd00db.png)
@@ -116,7 +120,8 @@ Finalmente se simuló el circuito de conexión entre el Módulo MicroSD de comun
 
 Figura 9. 
 
-C. Ahora se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra con el protocolo RS485 es capaz de transmitir estos datos a Ubidots, además se busca reconocer los limites de la variable de humedad si esta por debajo se activara la bomba de agua, como se vio en la parte A descrita anterior. También se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. 
+#C:
+Ahora se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra con el protocolo RS485 es capaz de transmitir estos datos a Ubidots, además se busca reconocer los limites de la variable de humedad si esta por debajo se activara la bomba de agua, como se vio en la parte A descrita anterior. También se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. 
 * Implementación del Circuito
 
 Figura 10.
@@ -129,9 +134,7 @@ Figura 11.
 
 El comportamiento reflejado es del sensor Sharp el cual se interactuó variando la distancia, de allí se programo en Ubidots que cada vez que la distancia fuera mayor a 2000 enviara una notificación al correo, informando que habría posibilidades de que haya presencia de un animal frente al fruto del cultivo. 
 
-
 Por ultimo, se deja el código usado en el panel de Code el cual se logró transferir y controlar el envió de datos de informacion. 
 
-
-
-D. Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 
+#D.:
+Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 

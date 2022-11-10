@@ -85,8 +85,8 @@ Figura 5.
 Como podemos observar el sensor de humedad nos indica que tan húmeda se encuentra la tierra, en base a esto se activa una bomba de agua que será el riego de nuestro cultivo y en nuestro montaje es simulado con el motor. 
 
 **************
-#B:
-Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
+# B:
+> > Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
  
 *Lector de memoria MicroSD 
 ![image](https://user-images.githubusercontent.com/111610135/201227473-553eae58-b07e-44cf-88a7-f15097cd00db.png)
@@ -123,8 +123,8 @@ Finalmente se simuló el circuito de conexión entre el Módulo MicroSD de comun
 Figura 9. 
 
 ***************
-#C:
-Ahora se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra con el protocolo RS485 es capaz de transmitir estos datos a Ubidots, además se busca reconocer los limites de la variable de humedad si esta por debajo se activara la bomba de agua, como se vio en la parte A descrita anterior. También se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. 
+# C:
+> > Ahora se inicia añadiendo las librerías para Arduino del modulo ESP32, teniendo esto se programa en Arduino para la comunicación y transferencia de datos con Ubidots, ya que se describe el token y pin de variables de la plataforma, logrando el intercambio de los datos propuestos por cada sensor: en el caso de del Sharp la identificación de movimiento en el huerto, se puede determinar como amenaza del cultivo y en el caso del Higrómetro reconoce la humedad de la tierra con el protocolo RS485 es capaz de transmitir estos datos a Ubidots, además se busca reconocer los limites de la variable de humedad si esta por debajo se activara la bomba de agua, como se vio en la parte A descrita anterior. También se configura un botón en Ubidots, al oprimirlo se enviara una alerta o notificación al correo. 
 * Implementación del Circuito
 ![image](https://user-images.githubusercontent.com/111610135/201230249-d93b70c6-cc13-46c1-8ff1-42aeaf944086.png)
 
@@ -140,5 +140,5 @@ El comportamiento reflejado es del sensor Sharp el cual se interactuó variando 
 
 Por ultimo, se deja el código usado en el panel de Code el cual se logró transferir y controlar el envió de datos de informacion. 
 *************************
-#D:
-Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 
+# D:
+> > Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 

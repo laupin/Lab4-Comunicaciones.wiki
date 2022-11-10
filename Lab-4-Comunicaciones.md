@@ -68,16 +68,19 @@ Para el desarrollo de esta practica, el proceso se dividió en diversas partes, 
 # A: 
 > > Se realizó la toma de diferentes sensores los cuales nos ayudarán a monitorear un cultivo agrícola, uno de estos sensores es el sensor de humedad, para el cual realizamos la toma de información a través del ADC de Arduino, luego se determinó que se visualizará en una LCD con comunicación I2C, también el valor de la Humedad será enviado a través del puerto serial para su visualización en tiempo real a través de una aplicación móvil. 
 * Implementación del Circuito del sensor de Humedad.
+
 ![image](https://user-images.githubusercontent.com/111610135/201227007-ce570145-66f3-4b45-9b96-5f36f965638a.png)
 
 Figura 3.
 
 * Valores recopilados por el sensor en la LCD.
+
 ![image](https://user-images.githubusercontent.com/111610135/201227126-26f7c05d-3dc5-41f5-ba10-5d787f006c50.png)
 
 Figura 4.
 
 *Datos del sensor en Ide Arduino
+
 ![image](https://user-images.githubusercontent.com/111610135/201227276-aaac8339-b0f2-4386-b090-450647f8e50e.png)
 
 Figura 5. 
@@ -89,6 +92,7 @@ Como podemos observar el sensor de humedad nos indica que tan húmeda se encuent
 > > Por otra parte hablaremos de la comunicación SPI que utilizaremos en el proyecto y los adelantos en investigación del módulo que utilizaremos para el almacenamiento de datos de nuestro proyecto Agro tecnológico. 
  
 *Lector de memoria MicroSD 
+
 ![image](https://user-images.githubusercontent.com/111610135/201227473-553eae58-b07e-44cf-88a7-f15097cd00db.png)
 
 
@@ -105,6 +109,7 @@ SCK : Reloj Serie (Serial clock) , este es el reloj serie, el cual genera los pu
 SS : Selector , este nos permite habilitar al dispositivo esclavo y es necesario aunque tengamos un solo esclavo.  
 Por cada dispositivo esclavo conectado se requiere un SS (Selector de esclavo) como lo podemos observar el la Figura (5) podemos observar que el mosi,miso y sck se pueden compartir entre los dispositivos conectados a diferencia del ss que tiene que ser independiente para cada dispositivo esclavo conectado. 
 * Pines y Funciones SPI
+
 ![image](https://user-images.githubusercontent.com/111610135/201227933-c62b69fb-a11e-499d-a1c3-9c2abe662831.png)
 
 Figura 7.
@@ -112,6 +117,7 @@ Figura 7.
 El hecho de tener dos líneas independientes para la recepción y envió de datos entre maestro y esclavo permite una alta velocidad de comunicación y además el envío y recepción en simultáneo que lleva el nombre de full-duplex (envio y recepcion simultanea) para alta velocidad.  Esta es una característica que hace más relevante a la comunicación SPI que es más rápida que la I2C y está en el orden de los Mbits por segundo, algunos dispositivos esclavos no tienen la necesidad de enviar y recibir datos, puede ser que solo necesite recibir del maestro o solo enviarle cómo podemos observar en la Figura (7). 
 
 *Bus SPI
+
 ![image](https://user-images.githubusercontent.com/111610135/201228031-def40651-c7d8-4edf-a241-064a67f07051.png)
 
 Figura 8.
@@ -133,7 +139,9 @@ Figura 10.
 Como se puede observar en la Fig [10] se implemento el sensor de humedad para el intercambio de datos al Ubidots en el cual se logra reflejar el comportamiento del sensor de humedad, como el del Sharp identificando una distancia, para el sensor de temperatura se dejo un potenciómetro ya que en el momento no nos había llegado.
 
 *Variables de Ubidots = Comportamiento de los sensores.
+
 ![image](https://user-images.githubusercontent.com/111610135/197270525-f76be5cb-9eb4-4ad1-8def-c498c99ffc37.png)
+
 Figura 11.
 
 El comportamiento reflejado es del sensor Sharp el cual se interactuó variando la distancia, de allí se programo en Ubidots que cada vez que la distancia fuera mayor a 2000 enviara una notificación al correo, informando que habría posibilidades de que haya presencia de un animal frente al fruto del cultivo. 

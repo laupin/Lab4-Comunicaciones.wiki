@@ -124,6 +124,7 @@ Figura 8.
 
 Finalmente se simuló el circuito de conexión entre el Módulo MicroSD de comunicación SPI con Arduino.   
 * Simulación del Montaje SPI
+
 ![image](https://user-images.githubusercontent.com/111610135/201228158-856df8e2-32e7-4c84-b3e6-f16a33ef200e.png)
 
 Figura 9. 

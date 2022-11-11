@@ -37,10 +37,10 @@ Las típicas pegatinas RFID que van en muchos productos no tienen ninguna bater�
 # DESARROLLO DE LA PRACTICA
 ## MATERIALES:
 - Modulo RFID
+- RS485
 - I2c
-- Bomba de agua
+- Bomba de agua (Servomotor)
 - Arduino
-- MQTT
 - Lector MicroSD (SPI)
 - LCD
 - Potenciómetro
@@ -50,7 +50,6 @@ Las típicas pegatinas RFID que van en muchos productos no tienen ninguna bater�
 - Resistencias
 - Ubidots
 - Modulo ESP8266
-- Potenciómetro
 ****************
 ## PROCEDIMIENTO:
 - Se quiere diseñar un sistema que nos permita monitorear el cuidado de un cultivo, Para esto se busca poder regular el suministro de agua que se le da a la planta mediante el uso de un potenciómetro, con el cual se graduara la velocidad de salida del caudal de agua, este potenciómetro estará conectado a un protocolo RS485 el cual nos permitirá transmitir los datos del valor del potenciómetro para conocer la velocidad de caudal de la bomba mediante una LCD. Por otra parte con el uso de un sensor de humedad y temperatura vamos a monitorear estas variables del sensor en el sistema, para que al momento de que la temperatura esté muy alta se active la bomba de agua para regar la planta y cuando la humedad esté muy baja, también se active esta misma bomba de agua, se van a recopilar estos datos mediante el lector tarjeta MicroSD bus SPI el cual nos permitira ademas de tener estos datos presentes para el control, poder obtener una bitácora o informe de estos datos de temperatura y humedad mediante alguna interfaz de visualización. Adicionalmente se busca proteger el cultivo de animales o roedores que quieran afectar el cultivo, para esto se colocará un buser que pite al momento de detectar la presencia de un roedor simulara algún tipo de instrumento para repeler animales que afecten al cultivo , esto mediante el uso de algún sensor sharp que detecte la presencia de un animal u objeto.
@@ -164,4 +163,8 @@ Por ultimo, se deja el código usado en el panel de Code el cual se logró trans
 Figura 12.
 
 
-## CONLCUSIONES:
+## CONCLUSIONES:
+-El RS485 admite varios transceptores conectados a la misma linea, es decir, permite crear una red. Además Este protocolo de comunicación permite el intercambio de datos bidireccional a través de un par de hilos trenzados.
+-Se logra determinar la interferencia de datos con el módulo de wifi mediante Ubidots se alcanza a reflejar los datos como la distancia, con el sensor Sharp y se actualiza cada vez que lo requiera.
+-Se utilizó el aplicativo de Ubidots para enviar una notificación o alerta de los dispositivos vinculados al programa cuando se cumplía un límite programado con antelación, recibimos esta alerta al correo electrónico, aunque también podríamos haber enviado está alerta por llamado, mensaje o algunas otras posibilidades que nos brinda la ubidots para este tipo de notificaciones.
+-Se logro la implementación del modulo RFID el cual permite la comunicación por medio de una tarjeta que mantiene un chip y se hace interferencia por medio de radiofrecuencia, para la implementación de pagos con tarjeta, o tener el control de la abertura para el ingreso a algún lugar.

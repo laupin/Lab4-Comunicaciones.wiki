@@ -156,13 +156,12 @@ Por ultimo, se deja el código usado en el panel de Code el cual se logró trans
 *************************
 # D:
 > > Se debe hacer un sistema el cual realiza un conteo del ingreso de personas al cultivo, una vez la tarjeta pasa por el lector de RFID. El sistema debe consolidar el numero de entradas totales de personas autorizadas en la plataforma Ubidots. Además, si entra personal no autorizado debe notificar de Ubidots por medio de correo electrónico dando aviso o alerta. 
+
+
 *Circuito completo
 ![image](https://user-images.githubusercontent.com/111610135/201392785-78814009-739b-447a-a201-84654dc44892.png)
 
 Figura 12.
-
-
-
 
 
 ## CONLCUSIONES:
